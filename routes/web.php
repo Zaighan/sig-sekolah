@@ -8,7 +8,13 @@ use App\Http\Controllers\PetaController;
 use App\Http\Controllers\ProfilSekolahController;
 use App\Http\Controllers\SekolahController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\HealthController;
 use Illuminate\Support\Facades\Route;
+
+// Pemeriksaan kesehatan aplikasi dan database (pasca-deploy)
+Route::get('/health', HealthController::class)
+    ->middleware('throttle:60,1')
+    ->name('health');
 
 // Publik: menu peta
 Route::controller(PetaController::class)->group(function () {
